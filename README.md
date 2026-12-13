@@ -1,35 +1,42 @@
 
 # Automotive Fuel Efficiency Analysis
 
-A statistical analysis of automotive fuel efficiency using Python and multiple linear regression to evaluate the relationships between vehicle weight, horsepower, model year, and miles per gallon (MPG).
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![Statsmodels](https://img.shields.io/badge/Statsmodels-4051B5?style=flat-square)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
+![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
+![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white)
 
-## Project Objectives
+[![Report](https://img.shields.io/badge/Read_Report-B84B13?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](SI_544_Final_Report_updated.pdf)
+[![Video](https://img.shields.io/badge/Watch_Presentation-263B40?style=for-the-badge&logo=youtube&logoColor=white)](SI544_Final_Presentation.mp4)
+[![Dataset](https://img.shields.io/badge/View_Dataset-52796F?style=for-the-badge&logo=databricks&logoColor=white)](data/auto-mpg.csv)
 
-- Identify key predictors of fuel efficiency.
-- Quantify relationships using multiple linear regression.
-- Evaluate statistical significance and model assumptions.
-- Verify results through manual calculations and error audits.
+A statistical analysis of automotive fuel efficiency using multiple linear regression to evaluate the relationships between vehicle weight, horsepower, model year, and miles per gallon (MPG).
 
-## Dataset
+## Project Overview
 
-- **Source:** UCI Auto MPG Dataset
-- **Original records:** 398
-- **Cleaned records:** 392
-- **Model years:** 1970–1982
-- **Target variable:** MPG
-- **Predictors:** Weight, horsepower, and model year
+| Project Objectives | Dataset |
+|---|---|
+| Identify key predictors of fuel efficiency | Source: UCI Auto MPG |
+| Quantify relationships using regression | Original records: 398 |
+| Evaluate statistical significance | Cleaned records: 392 |
+| Check model assumptions | Model years: 1970–1982 |
+| Verify analytical results | Target: MPG |
+| Interpret practical significance | Predictors: Weight, horsepower, model year |
 
 ## Analytical Workflow
 
 ```mermaid
-flowchart TD
-    A[Auto MPG Dataset] --> B[Data Cleaning]
-    B --> C[Exploratory Data Analysis]
-    C --> D[Multiple Linear Regression]
-    D --> E[Model Diagnostics]
-    E --> F[HC3 Robust Inference]
-    F --> G[Verification and Error Audit]
-    G --> H[Results and Interpretation]
+flowchart LR
+    A[Dataset] --> B[Data Cleaning]
+    B --> C[EDA]
+    C --> D[Regression]
+    D --> E[Diagnostics]
+    E --> F[Robust Inference]
+    F --> G[Verification]
+    G --> H[Results]
 
     classDef default fill:#FAF7F0,stroke:#B84B13,color:#263B40
     classDef highlight fill:#B84B13,stroke:#B84B13,color:#FFFFFF
@@ -38,42 +45,68 @@ flowchart TD
 
 ## Key Findings
 
-The regression model explained **80.83% of the observed variation in MPG (R² = 0.8083).**
+![R Squared](https://img.shields.io/badge/R²-0.8083-B84B13?style=flat-square)
+![Observations](https://img.shields.io/badge/Observations-392-263B40?style=flat-square)
+![Data Retention](https://img.shields.io/badge/Data_Retention-98.49%25-52796F?style=flat-square)
 
-| Predictor | Estimated MPG Change | p-value |
-|---|---:|---:|
-| Weight (+1,000 lbs) | -6.45 | < 0.001 |
-| Horsepower (+100 HP) | -0.50 | 0.628 |
-| Model year (+1 year) | +0.75 | < 0.001 |
+The regression model explained **80.83% of the observed variation in MPG.**
 
-- Weight and model year were statistically significant predictors.
-- Horsepower was not statistically significant after controlling for the other predictors.
-- HC3 robust standard errors were used to address heteroscedasticity in statistical inference.
+| Predictor | MPG Change | 95% CI | p-value |
+|---|---:|---:|---:|
+| Weight (+1,000 lbs) | -6.45 | [-7.29, -5.61] | < 0.001 |
+| Horsepower (+100 HP) | -0.50 | [-2.53, 1.53] | 0.628 |
+| Model year (+1 year) | +0.75 | [0.65, 0.85] | < 0.001 |
 
-## Model Verification
+Estimates control for the other predictors and use HC3 robust standard errors.
 
-- Manual verification using ten observations.
-- Regression coefficient rounding discrepancy identified and resolved.
-- Error audit covering missing data, multicollinearity, and statistical interpretation.
+| Statistical Findings | Practical Interpretation |
+|---|---|
+| Weight is statistically significant | Heavier vehicles are associated with lower MPG |
+| Model year is statistically significant | Later model years are associated with higher MPG |
+| Horsepower is not significant after adjustment | Its independent association remains uncertain |
+
+## Diagnostics and Verification
+
+| Model Diagnostics | Verification |
+|---|---|
+| Residual-versus-fitted plot | Manual verification of 10 observations |
+| Normal Q-Q plot | Prediction and residual validation |
+| Breusch–Pagan test | Coefficient rounding discrepancy resolved |
+| Variance Inflation Factor (VIF) | Missing data and confounding audit |
+| HC3 robust standard errors | Statistical interpretation audit |
 
 ## Technologies
 
-`Python` `Pandas` `NumPy` `Matplotlib` `Statsmodels` `Google Colab` `GitHub` `LaTeX`
+| Data Analysis | Development and Documentation |
+|---|---|
+| Python, Pandas, NumPy | Google Colab, Jupyter Notebook |
+| Matplotlib, Statsmodels | GitHub, LaTeX, Overleaf |
 
 ## Project Deliverables
 
-- [Dataset](data/auto-mpg.csv)
-- [Final Report](SI_544_Final_Report_updated.pdf)
-- [Watch Presentation Video](SI544_Final_Presentation.mp4)
+| Resource | Access |
+|---|---|
+| Auto MPG Dataset | [View Dataset](data/auto-mpg.csv) |
+| Research Report | [Read Full Report](SI_544_Final_Report_updated.pdf) |
+| Presentation Video | [Watch Presentation](SI544_Final_Presentation.mp4) |
+| Python Notebook | Available in this repository |
 
-## Limitations
+## Limitations and Future Work
 
-The dataset contains historical vehicles, and the model shows possible nonlinearity. The findings represent statistical associations rather than causal relationships.
+| Limitations | Future Work |
+|---|---|
+| Historical vehicle data | Analyze modern automotive datasets |
+| Possible nonlinearity | Explore nonlinear regression |
+| Limited predictors | Include displacement and cylinder count |
+| Observational associations | Investigate potential confounding factors |
 
-## Author
+## Data Source
 
-**Marufa Sultana Sumi**
+[UCI Machine Learning Repository — Auto MPG](https://archive.ics.uci.edu/dataset/9/auto+mpg)
 
+---
+
+**Marufa Sultana Sumi**  
 University of Michigan | School of Information
 
-[GitHub Profile](https://github.com/marufasumi)
+[![GitHub](https://img.shields.io/badge/GitHub-marufasumi-181717?style=flat-square&logo=github)](https://github.com/marufasumi)
